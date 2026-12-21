@@ -7,6 +7,7 @@
   assistant items | search | purge    Phase 2: your memory
   assistant call <order.json>         Phase 3 (sandbox) and 4 (live): place a pickup order by phone
   assistant attend <link> --host-agreed  Phase 5: attend for you, listen-only
+  assistant doctor                    check your model servers
 """
 
 from __future__ import annotations
@@ -166,6 +167,16 @@ def cmd_call(args, settings: Settings) -> int:
     return 0 if outcome.get("status") == "placed" else 1
 
 
+def cmd_doctor(args, settings: Settings) -> int:
+    from .doctor import run_doctor
+
+    checks = run_doctor(settings, include_stt=not args.no_stt)
+    for c in checks:
+        print(f"{'ok  ' if c.ok else 'FIX '} {c.name}: {c.detail}")
+    required = [c for c in checks if c.name in ("LLM server", "LLM_MODEL", "JSON reply")]
+    return 0 if all(c.ok for c in required) else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="assistant", description="Personal assistant on open models.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -220,6 +231,10 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("order", type=Path)
     c.add_argument("--check", action="store_true", help="run every check and show the approval text; dial nothing")
     c.set_defaults(fn=cmd_call)
+
+    dr = sub.add_parser("doctor", help="check your model servers")
+    dr.add_argument("--no-stt", action="store_true", help="skip the speech-to-text server check")
+    dr.set_defaults(fn=cmd_doctor)
     return p
 
 

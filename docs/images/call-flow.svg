@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">One pickup call, start to finish</text>
+  <g font-size="12.5" text-anchor="middle" fill="#1f2328">
+    <rect x="20" y="62" width="160" height="118" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+    <text x="100" y="86" font-weight="600" font-size="14">1. Check</text>
+    <text x="100" y="110">order and budget valid</text>
+    <text x="100" y="128">sandbox or allowlist</text>
+    <text x="100" y="146">not rush hour</text>
+    <text x="100" y="164">under the daily cap</text>
+
+    <rect x="206" y="62" width="160" height="118" rx="10" fill="#ddf4ff" stroke="#54aeff"/>
+    <text x="286" y="86" font-weight="600" font-size="14">2. You approve</text>
+    <text x="286" y="110">exact items, total cap,</text>
+    <text x="286" y="128">number to dial</text>
+    <text x="286" y="146">no answer = no call</text>
+
+    <rect x="392" y="62" width="160" height="118" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+    <text x="472" y="86" font-weight="600" font-size="14">3. Dial</text>
+    <text x="472" y="110">Twilio streams audio</text>
+    <text x="472" y="128">to a one-time socket</text>
+    <text x="472" y="146">secret token checked</text>
+    <text x="472" y="164">hard time limit</text>
+
+    <rect x="578" y="62" width="180" height="118" rx="10" fill="#ffebe9" stroke="#ff8182"/>
+    <text x="668" y="86" font-weight="600" font-size="14">4. Talk</text>
+    <text x="668" y="110">"Hi, this is an AI assistant</text>
+    <text x="668" y="128">calling on behalf of Utsab..."</text>
+    <text x="668" y="146">confirm items, time, total</text>
+    <text x="668" y="164">pay at pickup only</text>
+
+    <rect x="784" y="62" width="156" height="118" rx="10" fill="#dafbe1" stroke="#4ac26b"/>
+    <text x="862" y="86" font-weight="600" font-size="14">5. Report</text>
+    <text x="862" y="110">placed, not placed,</text>
+    <text x="862" y="128">or handed off to you</text>
+    <text x="862" y="146">confirmed items, pickup</text>
+    <text x="862" y="164">time, quoted total</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.6">
+    <line x1="180" y1="121" x2="204" y2="121" marker-end="url(#a)"/>
+    <line x1="366" y1="121" x2="390" y2="121" marker-end="url(#a)"/>
+    <line x1="552" y1="121" x2="576" y2="121" marker-end="url(#a)"/>
+    <line x1="758" y1="121" x2="782" y2="121" marker-end="url(#a)"/>
+  </g>
+  <rect x="566" y="194" width="374" height="96" rx="10" fill="#fff8c5" stroke="#d4a72c"/>
+  <g font-size="12.5" fill="#1f2328">
+    <text x="582" y="216" font-weight="600">Guards in code during step 4</text>
+    <text x="582" y="238">"card number?" → refuse; customer pays at pickup</text>
+    <text x="582" y="258">"are you a robot?" → says it's an AI, never human</text>
+    <text x="582" y="278">"we don't take AI orders" → apologizes, hands off to you</text>
+  </g>
+  <text x="20" y="222" font-size="12.5" fill="#57606a">Sandbox mode (Phase 3): step 3 always dials SANDBOX_NUMBER,</text>
+  <text x="20" y="240" font-size="12.5" fill="#57606a">your own phone, so you can play the restaurant.</text>
+  <text x="20" y="266" font-size="12.5" fill="#57606a">Live mode (Phase 4): only numbers in restaurants.json.</text>
+</svg>

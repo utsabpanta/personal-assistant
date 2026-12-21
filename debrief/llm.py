@@ -6,8 +6,8 @@ import json
 import re
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
-from typing import Protocol
+from dataclasses import dataclass, field
+from typing import Callable, Protocol
 
 
 class ChatModel(Protocol):
@@ -22,6 +22,7 @@ class OpenAICompatible:
     temperature: float = 0.2
     timeout: float = 600
     json_mode: bool = True
+    opener: Callable = field(default=urllib.request.urlopen, repr=False)
 
     def complete(self, system: str, user: str) -> str:
         payload = {
@@ -41,7 +42,7 @@ class OpenAICompatible:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self.opener(req, timeout=self.timeout) as resp:
                 body = json.loads(resp.read().decode())
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode(errors="replace")[:500]

@@ -4,13 +4,15 @@ Each phase builds on the one before. Get each working before you add the next.
 
 ## 1. A model server (all phases)
 
+[models.md](models.md) has the full guide: which model for your hardware, Ollama, vLLM and llama.cpp commands, speech models, and troubleshooting. In short:
+
 Any server with an OpenAI-compatible `/v1/chat/completions` endpoint works.
 
 - **Mac, simplest:** Ollama 0.40.21 or later. Pull the 4-bit Qwen4-35B-A3B build from Ollama's library using the tag on its page, then set `LLM_MODEL` to that tag. Ollama listens on `http://localhost:11434/v1`, the default `LLM_URL`.
 - **Linux with a GPU:** vLLM or SGLang serving Qwen4-35B-A3B or Muse Glimmer 1.5 by the Hugging Face id on the model card. Set `LLM_URL=http://<host>:8000/v1`.
 - **Sizing:** both models need roughly 21 to 25 GB at 4-bit. A 32 GB Mac or a 24 GB GPU runs one; live calls are smoother on a 48 GB card with speech models on the same machine.
 
-Check it: `assistant debrief examples/sample-standup.vtt`. Compare Qwen4 and Glimmer on a few of your own caption exports before choosing.
+Check it: `assistant doctor --no-stt`, then `assistant debrief examples/sample-standup.vtt`. Compare Qwen4 and Glimmer on a few of your own caption exports before choosing.
 
 ## 2. Meeting bot (Phases 1, 2 live questions, 5)
 

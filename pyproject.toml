@@ -10,6 +10,8 @@ dependencies = []
 # Transcribe audio files in-process (Phase 0). Caption files need nothing.
 whisper = ["faster-whisper>=1.1"]
 # Phone calls (Phases 3-4). Tested against pipecat-ai 1.19.
+# Re-record the README GIFs (scripts/record_gif.py).
+docs = ["Pillow>=10"]
 calls = ["pipecat-ai[silero,kokoro,openai,websocket,runner]>=1.19,<2", "fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.scripts]

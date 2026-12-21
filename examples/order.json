@@ -1,0 +1,14 @@
+{
+  "restaurant": "Example Thai Kitchen",
+  "phone": "+13125550199",
+  "customer_name": "Utsab",
+  "items": [
+    {"name": "Pad see ew with chicken", "quantity": 1, "notes": "medium spicy"},
+    {"name": "Spring rolls", "quantity": 2}
+  ],
+  "pickup_time": "6:30 PM",
+  "callback_number": null,
+  "budget": 45.0,
+  "allow_substitutions": false,
+  "notes": ""
+}

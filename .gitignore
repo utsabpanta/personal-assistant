@@ -1,0 +1,8 @@
+.env
+out/
+*.db
+restaurants.json
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/

@@ -1,0 +1,10 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:Checkout release review
+DTSTART:20991230T150000Z
+ATTENDEE;CN=Priya Shah:mailto:priya@example.com
+ATTENDEE;CN=Marco Diaz:mailto:marco@example.com
+DESCRIPTION:Go/no-go for checkout and the tax change
+END:VEVENT
+END:VCALENDAR
